@@ -1,7 +1,7 @@
 {
   "_meta": {
     "mod": "SEND MORE MEN - Simplified Chinese Localization Fix (简体中文翻译修复)",
-    "version": "1.0.0",
+    "version": "1.2.0",
     "gameVersionTested": "v1.12.11",
     "author": "FG38 / Community Hotfix",
     "purpose": "Temporary community localization patch fixing mistranslations, phonetic transliterations, missing faction keys, and inconsistent naming in Simplified Chinese (u.zh). Structured as key/old/new/reason so the developer (Loktar) can merge directly into app/index.html."
@@ -43,6 +43,17 @@
     { "key": "KIBA-MUSHA (MOUNTED SAMURAI)", "old": "骑马武者（骑马武士）", "new": "骑马武士", "category": "unit", "reason": "Remove redundant repetition." },
     { "key": "UNION", "old": "北方联邦", "new": "北军（北方联邦）", "category": "faction", "reason": "Even clearer pairing with '南军' (REBELS)." },
     { "key": "THE UNION ARMY", "old": "北方联邦军", "new": "北方联邦军（北军）", "category": "faction", "reason": "Consistent pairing with '北军' and '南方邦联军'." },
-    { "key": "THE CONFEDERATE ARMY", "old": "南方邦联军", "new": "南方邦联军（南军）", "category": "faction", "reason": "Consistent pairing with '南军' and '北方联邦军'." }
+    { "key": "THE CONFEDERATE ARMY", "old": "南方邦联军", "new": "南方邦联军（南军）", "category": "faction", "reason": "Consistent pairing with '南军' and '北方联邦军'." },
+    { "key": "EQUITES (LEGION CAVALRY)", "old": "骑兵（军团骑兵）", "new": "罗马军团骑兵", "category": "unit", "reason": "Remove nested duplicate parenthesis '骑兵（军团骑兵）'." },
+    { "key": "FAHNRICH (ENSIGN)", "old": "旗手（少尉旗手）", "new": "少尉旗手", "category": "unit", "reason": "Remove nested duplicate parenthesis '旗手（少尉旗手）'." },
+    { "key": "MENAVLATOS (HEAVY SPEAR)", "old": "重矛兵（重矛）", "new": "拜占庭重矛兵", "category": "unit", "reason": "Remove nested duplicate parenthesis '重矛兵（重矛）' and add historical context." },
+    { "key": "TOXOTES (EASTERN ARCHER)", "old": "弓手（东方弓手）", "new": "东方弓箭手", "category": "unit", "reason": "Remove nested duplicate parenthesis '弓手（东方弓手）'." },
+    { "key": "SUNFALL GUARD", "old": null, "new": "日落卫队", "category": "faction", "reason": "Missing faction name key in vanilla u.zh." },
+    { "key": "SUNFALL", "old": null, "new": "日落", "category": "faction", "reason": "Missing faction short name key in vanilla u.zh." },
+    { "key": "HIVE", "old": null, "new": "虫巢", "category": "faction", "reason": "Missing faction name key in vanilla u.zh." },
+    { "key": "MOONFANG", "old": null, "new": "月牙氏族", "category": "faction", "reason": "Missing werewolf faction name key in vanilla u.zh." },
+    { "key": "WEREWOLVES", "old": null, "new": "狼人", "category": "faction", "reason": "Missing faction short name key in vanilla u.zh." },
+    { "key": "MY ARMY", "old": null, "new": "我的军队", "category": "faction", "reason": "Missing player army name key in vanilla u.zh." },
+    { "key": "PAINTED", "old": null, "new": "自绘军队", "category": "faction", "reason": "Missing custom painted army label key in vanilla u.zh." }
   ]
 }

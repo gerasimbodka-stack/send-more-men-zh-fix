@@ -8,7 +8,7 @@ A lightweight, **non-intrusive community hotfix mod** for **SEND MORE MEN** (`ap
 
 ---
 
-## What It Fixes (37 Audited Entries)
+## What It Fixes (48 Audited Entries)
 
 | Key (EN) | Vanilla (`zh-CN`) | Fixed (`zh-CN`) | Reason |
 |---|---|---|---|
@@ -30,6 +30,8 @@ A lightweight, **non-intrusive community hotfix mod** for **SEND MORE MEN** (`ap
 | `HUSSAR` | 轻骑兵 | 骠骑兵 | Standard historical Chinese term |
 | `LANDWEHR` | 后备军 | 国土后备军 | Standard historical term |
 | `THE CUBICLE FARM` | 格子间农场 | 格子间社畜 | Natural idiom localization |
+| `EQUITES` / `FAHNRICH` / `MENAVLATOS` / `TOXOTES` | 骑兵（军团骑兵） etc. | 罗马军团骑兵 / 少尉旗手 / 拜占庭重矛兵 / 东方弓箭手 | Removes nested duplicate parentheses |
+| `SUNFALL GUARD` / `HIVE` / `MOONFANG` / `WEREWOLVES` / `MY ARMY` / `PAINTED` | *(missing)* | 日落卫队 / 虫巢 / 月牙氏族 / 狼人 / 我的军队 / 自绘军队 | Missing keys in vanilla `u.zh` |
 
 Full audited list with reasons: [`fixes_zh_CN.json`](./fixes_zh_CN.json).
 

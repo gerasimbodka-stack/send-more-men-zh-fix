@@ -125,9 +125,40 @@ function Patch-IndexHtml {
       $Html = $Html.Remove($s, ($e + $endTag.Length) - $s)
     }
   }
-  if ($RemoveOnly) { return $Html }
+  # Optional VS-banner & WATCH-button translation fixes (reversible & update-safe)
+  $vsPatched = '/*SMM_ZH_VS_P*/'
+  $watchPatched = '/*SMM_ZH_W_P*/'
+  if ($RemoveOnly) {
+    $Html = [regex]::Replace($Html, '\/\*SMM_ZH_VS_P\*\/H\(([a-zA-Z0-9_$]+)\)', '$1.short')
+    $Html = $Html.Replace('/*SMM_ZH_W_P*/N(FB[0].name)', 'FB[0].name').Replace('/*SMM_ZH_W_P*/N(FB[1].name)', 'FB[1].name')
+    return $Html
+  }
   $insertAt = Find-LastZhAssignEnd -Html $Html
-  return $Html.Insert($insertAt, $PatchSnippet)
+  $Html = $Html.Insert($insertAt, $PatchSnippet)
+
+  # 1) Fix 2-army battle intro banner: n.short VS a.short -> H(n) VS H(a) (matches FFA behavior 3 lines above)
+  # Variable-agnostic & completely optional: silently skipped if developer fixes it in a future update.
+  if (-not $Html.Contains($vsPatched)) {
+    $vsRe = '([a-zA-Z0-9_$]+)\(([a-zA-Z0-9_$]+),([a-zA-Z0-9_$]+)\.short,([a-zA-Z0-9_$]+)\/2-7\*([a-zA-Z0-9_$]+),([a-zA-Z0-9_$]+),\5,\3\.hud,"r","#000"\),\1\(\2,N\("VS"\),\4\/2,\6,\5,"#e8e0c8","c","#000"\),\1\(\2,([a-zA-Z0-9_$]+)\.short,\4\/2\+7\*\5,\6,\5,\7\.hud,"l","#000"\)'
+    $vsRep = '$1($2,/*SMM_ZH_VS_P*/H($3),$4/2-7*$5,$6,$5,$3.hud,"r","#000"),$1($2,N("VS"),$4/2,$6,$5,"#e8e0c8","c","#000"),$1($2,/*SMM_ZH_VS_P*/H($7),$4/2+7*$5,$6,$5,$7.hud,"l","#000")'
+    $next = [regex]::Replace($Html, $vsRe, $vsRep, [System.Text.RegularExpressions.RegexOptions]::None)
+    if ($next -ne $Html) {
+      Write-Host "[OK] Enabled localized VS battle intro banner (optional patch)." -ForegroundColor Green
+      $Html = $next
+    } else {
+      Write-Host "[INFO] VS battle intro banner already changed/fixed; skipped safely." -ForegroundColor Yellow
+    }
+  }
+
+  # 2) Fix WATCH button in menu: FB[0].name / FB[1].name -> H(FB[0]) / H(FB[1])
+  if (-not $Html.Contains($watchPatched)) {
+    $nextW = $Html.Replace('XRe(FB[0].name)} <i>${N("VS")}</i> ${XRe(FB[1].name)', 'XRe(/*SMM_ZH_W_P*/N(FB[0].name))} <i>${N("VS")}</i> ${XRe(/*SMM_ZH_W_P*/N(FB[1].name))')
+    if ($nextW -ne $Html) {
+      Write-Host "[OK] Enabled localized WATCH matchup label (optional patch)." -ForegroundColor Green
+      $Html = $nextW
+    }
+  }
+  return $Html
 }
 
 $resolvedGame = Find-GameDir -Hint $GameDir

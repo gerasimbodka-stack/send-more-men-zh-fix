@@ -3,7 +3,8 @@
 Temporary community localization hotfix for **SEND MORE MEN** (`appid: 5571410`, tested on **`v1.12.11`**).
 
 - **Non-intrusive:** Does not modify gameplay, physics, AI, or multiplayer sync.
-- **Update-safe (`v1.2.0`):** Uses an `old`-value guard inside a `try/catch` wrapper. New units and text added in future updates are untouched, and any key fixed officially in a future patch is automatically skipped.
+- **Update-safe (`v1.3.0`):** Uses an `old`-value guard inside a `try/catch` wrapper. New units and text added in future updates are untouched, and any key fixed officially in a future patch is automatically skipped.
+- **Localized VS intro banner:** Optionally patches the 2-army battle intro (`n.short VS a.short` → `H(n) VS H(a)`) and menu `WATCH` label using variable-agnostic matching so future game updates never crash.
 - **Non-native author notice:** 作者并非中文母语者，如发现误译或更合适的军史译名，欢迎反馈指正。
 
 ![Preview](./assets/preview.jpg)
@@ -11,6 +12,8 @@ Temporary community localization hotfix for **SEND MORE MEN** (`appid: 5571410`,
 ---
 
 ## In-Game Screenshots
+
+![Battle VS Intro](./assets/battle_vs_zh.jpg)
 
 ![Before and After](./assets/before_after.jpg)
 
@@ -36,7 +39,7 @@ Files:
 ## Installation (Windows)
 
 1. Close **SEND MORE MEN**.
-2. Download **`SMM-ZH-Fix-v1.2.0.zip`** from [Releases](https://github.com/gerasimbodka-stack/send-more-men-zh-fix/releases).
+2. Download **`SMM-ZH-Fix-v1.3.0.zip`** from [Releases](https://github.com/gerasimbodka-stack/send-more-men-zh-fix/releases).
 3. Extract and run **`SMM-ZH-Fix-AutoInstall.bat`** (pure PowerShell, no Node.js or Python required).
 4. Launch the game and select **简体中文**.
 

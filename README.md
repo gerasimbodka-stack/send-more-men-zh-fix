@@ -2,7 +2,9 @@
 
 A lightweight, **non-intrusive community hotfix mod** for **SEND MORE MEN** (`appid: 5571410`, tested on **`v1.12.11`**) that fixes mistranslations, phonetic transliterations, missing faction keys, redundant parentheses, and inconsistent naming in the Simplified Chinese (`zh-CN`) localization table (`u.zh`).
 
-> **Note:** This is a temporary community stopgap until the developer (Loktar) ships the official localization update. It **does not** modify gameplay, physics, AI, or multiplayer sync — and it is **fully compatible** with other mods (install/uninstall only adds/removes an isolated `/*SMM_ZH_FIX_START*/.../*SMM_ZH_FIX_END*/` block).
+> **Note / 提示:** This is a **temporary community stopgap** until the developer (Loktar) ships the official localization update. **The author is not a native Chinese speaker** — feedback and corrections from native speakers are very welcome!
+>
+> **Smart & Future-Proof (`v1.1.0`):** Each fix uses an `old`-value guard inside a `try/catch` wrapper. New units/characters/text added in future game updates are completely untouched, and if the developer officially fixes a string, this patch **automatically steps aside** for that key instead of overwriting it.
 
 ---
 

@@ -160,13 +160,14 @@ if (-not $Uninstall) {
     throw "Missing fixes_zh_CN.json at $fixesPath"
   }
   $fixesData = [IO.File]::ReadAllText($fixesPath, $utf8NoBom) | ConvertFrom-Json
-  $map = New-Object 'System.Collections.Generic.Dictionary[string,string]'
+  $entries = New-Object 'System.Collections.Generic.List[object[]]'
   foreach ($f in $fixesData.fixes) {
-    $map[$f.key] = $f.new
+    $oldVal = if ($null -eq $f.old) { $null } else { [string]$f.old }
+    $entries.Add(@([string]$f.key, $oldVal, [string]$f.new))
   }
-  $fixCount = $map.Count
-  $jsonMap = ConvertTo-Json -InputObject $map -Compress
-  $patchSnippet = "/*SMM_ZH_FIX_START*/Object.assign(u.zh,$jsonMap);/*SMM_ZH_FIX_END*/"
+  $fixCount = $entries.Count
+  $jsonEntries = ConvertTo-Json -InputObject $entries.ToArray() -Compress -Depth 4
+  $patchSnippet = "/*SMM_ZH_FIX_START*/try{if(typeof u==='object'&&u&&u.zh){for(const [k,o,n] of $jsonEntries){if(o===null?!(k in u.zh):u.zh[k]===o)u.zh[k]=n;}}}catch(_){}/*SMM_ZH_FIX_END*/"
   if (-not (Test-Path $bakPath)) {
     Copy-Item $asarPath $bakPath -Force
     Write-Host "[OK] Saved backup: app.asar.before-zh-fix.bak" -ForegroundColor Green

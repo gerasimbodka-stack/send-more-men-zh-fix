@@ -1,7 +1,7 @@
 {
   "_meta": {
     "mod": "SEND MORE MEN - Simplified Chinese Localization Fix (简体中文翻译修复)",
-    "version": "1.2.0",
+    "version": "1.3.1",
     "gameVersionTested": "v1.12.11",
     "author": "FG38 / Community Hotfix",
     "purpose": "Temporary community localization patch fixing mistranslations, phonetic transliterations, missing faction keys, and inconsistent naming in Simplified Chinese (u.zh). Structured as key/old/new/reason so the developer (Loktar) can merge directly into app/index.html."
@@ -54,6 +54,8 @@
     { "key": "MOONFANG", "old": null, "new": "月牙氏族", "category": "faction", "reason": "Missing werewolf faction name key in vanilla u.zh." },
     { "key": "WEREWOLVES", "old": null, "new": "狼人", "category": "faction", "reason": "Missing faction short name key in vanilla u.zh." },
     { "key": "MY ARMY", "old": null, "new": "我的军队", "category": "faction", "reason": "Missing player army name key in vanilla u.zh." },
-    { "key": "PAINTED", "old": null, "new": "自绘军队", "category": "faction", "reason": "Missing custom painted army label key in vanilla u.zh." }
+    { "key": "PAINTED", "old": null, "new": "自绘军队", "category": "faction", "reason": "Missing custom painted army label key in vanilla u.zh." },
+    { "key": "THE TERCIO FELL TO THE LAST MAN", "old": "西班牙方阵战至最后一人", "new": "西班牙大方阵战至最后一人", "category": "outcome", "reason": "Align battle-end string with '西班牙大方阵' (TERCIO / THE TERCIO)." },
+    { "key": "THE TERCIO HOLDS THE FIELD", "old": "西班牙方阵守住了战场", "new": "西班牙大方阵守住了战场", "category": "outcome", "reason": "Align battle-end string with '西班牙大方阵' (TERCIO / THE TERCIO)." }
   ]
 }

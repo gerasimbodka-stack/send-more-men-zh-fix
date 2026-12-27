@@ -42,14 +42,3 @@ Full audited list with reasons: [`fixes_zh_CN.json`](./fixes_zh_CN.json).
 3. Launch the game from Steam and select **简体中文**.
 
 To remove only this fix (preserving any other mods): run **`uninstall_zh_fix.bat`**.
-
----
-
-## For the Developer (Loktar)
-
-You are welcome to copy/merge [`fixes_zh_CN.json`](./fixes_zh_CN.json) directly into the vanilla `Object.assign(u.zh, {...})` table in `app/index.html`! Every entry contains:
-- `key`: exact English source key in `u.zh`
-- `old`: current vanilla `zh-CN` value (or `null` if missing)
-- `new`: recommended `zh-CN` fix
-- `category`: `faction` / `unit`
-- `reason`: brief explanation of why the change improves clarity/consistency

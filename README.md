@@ -1,46 +1,45 @@
-# SEND MORE MEN — Simplified Chinese Localization Fix (简体中文翻译修复)
+# 简体中文翻译修复 (Simplified Chinese Localization Fix)
 
-A lightweight, **non-intrusive community hotfix mod** for **SEND MORE MEN** (`appid: 5571410`, tested on **`v1.12.11`**) that fixes mistranslations, phonetic transliterations, missing faction keys, redundant parentheses, and inconsistent naming in the Simplified Chinese (`zh-CN`) localization table (`u.zh`).
+Temporary community localization hotfix for **SEND MORE MEN** (`appid: 5571410`, tested on **`v1.12.11`**).
 
-> **Note / 提示:** This is a **temporary community stopgap** until the developer (Loktar) ships the official localization update. **The author is not a native Chinese speaker** — feedback and corrections from native speakers are very welcome!
->
-> **Smart & Future-Proof (`v1.1.0`):** Each fix uses an `old`-value guard inside a `try/catch` wrapper. New units/characters/text added in future game updates are completely untouched, and if the developer officially fixes a string, this patch **automatically steps aside** for that key instead of overwriting it.
+- **Non-intrusive:** Does not modify gameplay, physics, AI, or multiplayer sync.
+- **Update-safe (`v1.2.0`):** Uses an `old`-value guard inside a `try/catch` wrapper. New units and text added in future updates are untouched, and any key fixed officially in a future patch is automatically skipped.
+- **Non-native author notice:** 作者并非中文母语者，如发现误译或更合适的军史译名，欢迎反馈指正。
+
+![Preview](./assets/preview.jpg)
 
 ---
 
-## What It Fixes (48 Audited Entries)
+## In-Game Screenshots
 
-| Key (EN) | Vanilla (`zh-CN`) | Fixed (`zh-CN`) | Reason |
-|---|---|---|---|
-| `VOLTIGEUR` | 伏尔提若 | 精锐轻步兵 | Replaces obscure phonetic transliteration |
-| `REBELS` | 叛军 | 南军 | Removes ambiguity; aligns with `南方邦联军` |
-| `UNION` / `THE UNION ARMY` | 北方联邦 / 北方联邦军 | 北军（北方联邦） / 北方联邦军（北军） | Clear pairing with `南军` |
-| `THE CONFEDERATE ARMY` | 南方邦联军 | 南方邦联军（南军） | Clear pairing with `北军` |
-| `THE BRITISH` | 英国人 | 英军（红衫军） | Consistent with `REDCOATS` (`红衫军`) |
-| `TERCIO` / `THE TERCIO` | 特尔西奥 / 特尔西奥方阵 | 西班牙大方阵 | Matches battle-end strings (`西班牙方阵...`) |
-| `NORTH` / `THE NORTHERN ARMY` | *(missing)* | 北方军 / 北方陆军 | Missing keys in vanilla `u.zh` |
-| `SOUTH` / `THE SOUTHERN LEGION` | *(missing)* | 南方军 / 南方军团 | Missing keys in vanilla `u.zh` |
-| `REDS` / `BLUES` | 红军 / 蓝军 | 红帮 / 蓝帮 | Street gangs (`东区红帮` / `港口蓝帮`) |
-| `LA GRANDE ARMEE` | 大军团 | 拿破仑大军团 | Adds historical context |
-| `LEGION` | 军团 | 罗马军团 | Removes ambiguity |
-| `BOMBACI (GRENADIER)` | 掷弹兵（掷弹兵） | 奥斯曼掷弹兵 | Removes duplicate parentheses |
-| `DRABANT (GUARD MUSKETEER)` | 近卫火枪手（近卫火枪手） | 皇家近卫火枪手 | Removes duplicate parentheses |
-| `JANISSARY` | 耶尼切里 | 奥斯曼新军 | Standard Chinese historical term |
-| `MINUTEMAN` | 一分钟人 | 一分钟民兵 | Clarifies historical militia role |
-| `HUSSAR` | 轻骑兵 | 骠骑兵 | Standard historical Chinese term |
-| `LANDWEHR` | 后备军 | 国土后备军 | Standard historical term |
-| `THE CUBICLE FARM` | 格子间农场 | 格子间社畜 | Natural idiom localization |
-| `EQUITES` / `FAHNRICH` / `MENAVLATOS` / `TOXOTES` | 骑兵（军团骑兵） etc. | 罗马军团骑兵 / 少尉旗手 / 拜占庭重矛兵 / 东方弓箭手 | Removes nested duplicate parentheses |
-| `SUNFALL GUARD` / `HIVE` / `MOONFANG` / `WEREWOLVES` / `MY ARMY` / `PAINTED` | *(missing)* | 日落卫队 / 虫巢 / 月牙氏族 / 狼人 / 我的军队 / 自绘军队 | Missing keys in vanilla `u.zh` |
+![Before and After](./assets/before_after.jpg)
 
-Full audited list with reasons: [`fixes_zh_CN.json`](./fixes_zh_CN.json).
+![Faction Grid](./assets/factions_grid.jpg)
+
+![Zoomed Cards](./assets/zoomed_cards.jpg)
+
+---
+
+## Summary of Fixes (48 Entries)
+
+| Category | Examples |
+|---|---|
+| Faction naming & consistency | `REBELS` → `南军`, `UNION` → `北军（北方联邦）`, `THE BRITISH` → `英军（红衫军）`, `TERCIO` / `THE TERCIO` → `西班牙大方阵`, `REDS` / `BLUES` → `红帮` / `蓝帮` |
+| Missing vanilla faction keys | `NORTH`, `THE NORTHERN ARMY`, `SOUTH`, `THE SOUTHERN LEGION`, `SUNFALL`, `SUNFALL GUARD`, `HIVE`, `MOONFANG`, `WEREWOLVES`, `MY ARMY`, `PAINTED` |
+| Unit terms & transliterations | `VOLTIGEUR` → `精锐轻步兵`, `JANISSARY` → `奥斯曼新军`, `MINUTEMAN` → `一分钟民兵`, `HUSSAR` → `骠骑兵`, `LANDWEHR` → `国土后备军` |
+| Duplicate parentheses | `BOMBACI`, `DRABANT`, `EQUITES`, `FAHNRICH`, `MENAVLATOS`, `TOXOTES`, `HALBERDIER`, `PRAETORIAN`, `KIBA-MUSHA` |
+
+Files:
+- [`zh_CN_patch_flat.json`](./zh_CN_patch_flat.json) — flat `key → value` JSON (48 entries).
+- [`fixes_zh_CN.json`](./fixes_zh_CN.json) — detailed list with `key`, `old`, `new`, `category`, and `reason`.
 
 ---
 
 ## Installation (Windows)
 
 1. Close **SEND MORE MEN**.
-2. Run **`SMM-ZH-Fix-AutoInstall.bat`** (no Node.js or Python needed — pure PowerShell).
-3. Launch the game from Steam and select **简体中文**.
+2. Download **`SMM-ZH-Fix-v1.2.0.zip`** from [Releases](https://github.com/gerasimbodka-stack/send-more-men-zh-fix/releases).
+3. Extract and run **`SMM-ZH-Fix-AutoInstall.bat`** (pure PowerShell, no Node.js or Python required).
+4. Launch the game and select **简体中文**.
 
-To remove only this fix (preserving any other mods): run **`uninstall_zh_fix.bat`**.
+To remove only this fix without affecting other mods, run **`uninstall_zh_fix.bat`**.

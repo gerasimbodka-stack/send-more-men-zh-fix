@@ -36,11 +36,10 @@ Files:
 
 ---
 
-## Installation (Windows)
+## Installation (Windows — 1-Click, No Zip Needed)
 
 1. Close **SEND MORE MEN**.
-2. Download **`SMM-ZH-Fix-v1.3.0.zip`** from [Releases](https://github.com/gerasimbodka-stack/send-more-men-zh-fix/releases).
-3. Extract and run **`SMM-ZH-Fix-AutoInstall.bat`** (pure PowerShell, no Node.js or Python required).
-4. Launch the game and select **简体中文**.
+2. Download and double-click **`SMM-ZH-Fix-AutoInstall.bat`** from [Releases v1.3.0](https://github.com/gerasimbodka-stack/send-more-men-zh-fix/releases/tag/v1.3.0) (automatically fetches the latest `fixes_zh_CN.json` and patcher — pure PowerShell, no Node.js or Python required).
+3. Launch the game and select **简体中文**.
 
-To remove only this fix without affecting other mods, run **`uninstall_zh_fix.bat`**.
+To remove only this fix without affecting other mods, download and run **`uninstall_zh_fix.bat`**.

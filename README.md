@@ -14,8 +14,6 @@ Temporary community localization hotfix for **SEND MORE MEN** (`appid: 5571410`,
 
 ![Before and After](./assets/before_after.jpg)
 
-![Faction Grid](./assets/factions_grid.jpg)
-
 ![Zoomed Cards](./assets/zoomed_cards.jpg)
 
 ---

@@ -129,32 +129,40 @@ function Patch-IndexHtml {
   $vsPatched = '/*SMM_ZH_VS_P*/'
   $watchPatched = '/*SMM_ZH_W_P*/'
   if ($RemoveOnly) {
-    $Html = [regex]::Replace($Html, '\/\*SMM_ZH_VS_P\*\/H\(([a-zA-Z0-9_$]+)\)', '$1.short')
-    $Html = $Html.Replace('/*SMM_ZH_W_P*/N(FB[0].name)', 'FB[0].name').Replace('/*SMM_ZH_W_P*/N(FB[1].name)', 'FB[1].name')
+    $Html = [regex]::Replace($Html, '\/\*SMM_ZH_VS_P\*\/\(([a-zA-Z0-9_$]+)\.custom\?\1\.short:[a-zA-Z0-9_$]+\(\1\.short\)\)', '$1.short')
+    $Html = [regex]::Replace($Html, '\/\*SMM_ZH_VS_P\*\/[a-zA-Z0-9_$]+\(([a-zA-Z0-9_$]+)\)', '$1.short')
+    $Html = [regex]::Replace($Html, '\/\*SMM_ZH_W_P\*\/[a-zA-Z0-9_$]+\(([a-zA-Z0-9_$]+\[[01]\]\.name)\)', '$1')
     return $Html
   }
   $insertAt = Find-LastZhAssignEnd -Html $Html
   $Html = $Html.Insert($insertAt, $PatchSnippet)
 
-  # 1) Fix 2-army battle intro banner: n.short VS a.short -> H(n) VS H(a) (matches FFA behavior 3 lines above)
-  # Variable-agnostic & completely optional: silently skipped if developer fixes it in a future update.
-  if (-not $Html.Contains($vsPatched)) {
-    $vsRe = '([a-zA-Z0-9_$]+)\(([a-zA-Z0-9_$]+),([a-zA-Z0-9_$]+)\.short,([a-zA-Z0-9_$]+)\/2-7\*([a-zA-Z0-9_$]+),([a-zA-Z0-9_$]+),\5,\3\.hud,"r","#000"\),\1\(\2,N\("VS"\),\4\/2,\6,\5,"#e8e0c8","c","#000"\),\1\(\2,([a-zA-Z0-9_$]+)\.short,\4\/2\+7\*\5,\6,\5,\7\.hud,"l","#000"\)'
-    $vsRep = '$1($2,/*SMM_ZH_VS_P*/H($3),$4/2-7*$5,$6,$5,$3.hud,"r","#000"),$1($2,N("VS"),$4/2,$6,$5,"#e8e0c8","c","#000"),$1($2,/*SMM_ZH_VS_P*/H($7),$4/2+7*$5,$6,$5,$7.hud,"l","#000")'
-    $next = [regex]::Replace($Html, $vsRe, $vsRep, [System.Text.RegularExpressions.RegexOptions]::None)
+  # Auto-detect the minified translation function (N in v1.12.11, I in v1.12.16, etc.)
+  $tFnMatch = [regex]::Match($Html, 'function ([a-zA-Z0-9_$]+)\(e,t\)\{"string"!=typeof e&&\(e=null==e\?"":String\(e\)\)')
+  $tFn = if ($tFnMatch.Success) { $tFnMatch.Groups[1].Value } else { $null }
+
+  # 1) Fix 2-army battle intro banner: A.short VS a.short -> localized short names (minifier-proof)
+  if ($tFn -and -not $Html.Contains($vsPatched)) {
+    $escT = [regex]::Escape($tFn)
+    $vsRe = '([a-zA-Z0-9_$]+)\(([a-zA-Z0-9_$]+),([a-zA-Z0-9_$]+)\.short,([a-zA-Z0-9_$]+)\/2-7\*([a-zA-Z0-9_$]+),([a-zA-Z0-9_$]+),\5,\3\.hud,"r","#000"\),\1\(\2,' + $escT + '\("VS"\),\4\/2,\6,\5,"#e8e0c8","c","#000"\),\1\(\2,([a-zA-Z0-9_$]+)\.short,\4\/2\+7\*\5,\6,\5,\7\.hud,"l","#000"\)'
+    $vsRep = '$1($2,/*SMM_ZH_VS_P*/($3.custom?$3.short:' + $tFn + '($3.short)),$4/2-7*$5,$6,$5,$3.hud,"r","#000"),$1($2,' + $tFn + '("VS"),$4/2,$6,$5,"#e8e0c8","c","#000"),$1($2,/*SMM_ZH_VS_P*/($7.custom?$7.short:' + $tFn + '($7.short)),$4/2+7*$5,$6,$5,$7.hud,"l","#000")'
+    $next = [regex]::Replace($Html, $vsRe, $vsRep)
     if ($next -ne $Html) {
-      Write-Host "[OK] Enabled localized VS battle intro banner (optional patch)." -ForegroundColor Green
+      Write-Host "[OK] Enabled localized VS battle intro banner (fn=$tFn)." -ForegroundColor Green
       $Html = $next
     } else {
       Write-Host "[INFO] VS battle intro banner already changed/fixed; skipped safely." -ForegroundColor Yellow
     }
   }
 
-  # 2) Fix WATCH button in menu: FB[0].name / FB[1].name -> H(FB[0]) / H(FB[1])
-  if (-not $Html.Contains($watchPatched)) {
-    $nextW = $Html.Replace('XRe(FB[0].name)} <i>${N("VS")}</i> ${XRe(FB[1].name)', 'XRe(/*SMM_ZH_W_P*/N(FB[0].name))} <i>${N("VS")}</i> ${XRe(/*SMM_ZH_W_P*/N(FB[1].name))')
+  # 2) Fix WATCH button in menu: esc(arr[0].name) VS esc(arr[1].name) -> translate names (minifier-proof)
+  if ($tFn -and -not $Html.Contains($watchPatched)) {
+    $escT = [regex]::Escape($tFn)
+    $wRe = '([a-zA-Z0-9_$]+)\(([a-zA-Z0-9_$]+)\[0\]\.name\)\}\s*<i>\$\{' + $escT + '\("VS"\)\}<\/i>\s*\$\{\1\(\2\[1\]\.name\)'
+    $wRep = '$1(/*SMM_ZH_W_P*/' + $tFn + '($2[0].name))} <i>${' + $tFn + '("VS")}</i> ${$1(/*SMM_ZH_W_P*/' + $tFn + '($2[1].name))'
+    $nextW = [regex]::Replace($Html, $wRe, $wRep)
     if ($nextW -ne $Html) {
-      Write-Host "[OK] Enabled localized WATCH matchup label (optional patch)." -ForegroundColor Green
+      Write-Host "[OK] Enabled localized WATCH matchup label (fn=$tFn)." -ForegroundColor Green
       $Html = $nextW
     }
   }

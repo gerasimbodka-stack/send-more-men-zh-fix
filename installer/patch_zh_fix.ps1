@@ -83,11 +83,11 @@ function Get-AsarIntegrity {
 
 function Find-LastZhAssignEnd {
   param([string]$Html)
-  $marker = "Object.assign(u.zh,"
-  $idx = $Html.LastIndexOf($marker)
-  if ($idx -lt 0) { throw "Could not find Object.assign(u.zh,...) in app/index.html (game structure changed)." }
-  $i = $idx + $marker.Length
-  if ($Html[$i] -ne '{') { throw "Unexpected syntax after Object.assign(u.zh, at $idx." }
+  $ms = [regex]::Matches($Html, 'Object\.assign\(([a-zA-Z0-9_$]+)\.zh,\{')
+  if ($ms.Count -eq 0) { throw "Could not find Object.assign(<var>.zh,{...}) in app/index.html (game structure changed)." }
+  $last = $ms[$ms.Count - 1]
+  $script:zhVar = $last.Groups[1].Value
+  $i = $last.Index + $last.Length - 1
   $depth = 0
   $inStr = $null
   $esc = $false
@@ -135,7 +135,9 @@ function Patch-IndexHtml {
     return $Html
   }
   $insertAt = Find-LastZhAssignEnd -Html $Html
-  $Html = $Html.Insert($insertAt, $PatchSnippet)
+  $dynSnippet = $PatchSnippet.Replace('__SMM_ZH_VAR__', $script:zhVar)
+  Write-Host "[OK] Auto-detected localization dictionary object: $($script:zhVar).zh" -ForegroundColor Green
+  $Html = $Html.Insert($insertAt, $dynSnippet)
 
   # Auto-detect the minified translation function (N in v1.12.11, I in v1.12.16, etc.)
   $tFnMatch = [regex]::Match($Html, 'function ([a-zA-Z0-9_$]+)\(e,t\)\{"string"!=typeof e&&\(e=null==e\?"":String\(e\)\)')
@@ -206,7 +208,7 @@ if (-not $Uninstall) {
   }
   $fixCount = $entries.Count
   $jsonEntries = ConvertTo-Json -InputObject $entries.ToArray() -Compress -Depth 4
-  $patchSnippet = "/*SMM_ZH_FIX_START*/try{if(typeof u==='object'&&u&&u.zh){for(const [k,o,n] of $jsonEntries){if(o===null?!(k in u.zh):u.zh[k]===o)u.zh[k]=n;}}}catch(_){}/*SMM_ZH_FIX_END*/"
+  $patchSnippet = "/*SMM_ZH_FIX_START*/try{if(typeof __SMM_ZH_VAR__==='object'&&__SMM_ZH_VAR__&&__SMM_ZH_VAR__.zh){for(const [k,o,n] of $jsonEntries){if(o===null?!(k in __SMM_ZH_VAR__.zh):__SMM_ZH_VAR__.zh[k]===o)__SMM_ZH_VAR__.zh[k]=n;}}}catch(_){}/*SMM_ZH_FIX_END*/"
   if (-not (Test-Path $bakPath)) {
     Copy-Item $asarPath $bakPath -Force
     Write-Host "[OK] Saved backup: app.asar.before-zh-fix.bak" -ForegroundColor Green
